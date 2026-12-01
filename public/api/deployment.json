@@ -1,0 +1,30 @@
+{
+  "target": "nginx:alpine container",
+  "strategy": "rolling restart",
+  "replicas": 1,
+  "uptime": "3d 04h",
+  "startedAt": "2026-11-28T09:14:00Z",
+  "history": [
+    {
+      "version": "1.4.2",
+      "build": "42",
+      "commit": "9f3c1ab",
+      "time": "2026-11-28T09:14:00Z",
+      "status": "success"
+    },
+    {
+      "version": "1.4.1",
+      "build": "41",
+      "commit": "2c7b8de",
+      "time": "2026-11-25T16:42:00Z",
+      "status": "success"
+    },
+    {
+      "version": "1.4.0",
+      "build": "40",
+      "commit": "a10f934",
+      "time": "2026-11-21T11:03:00Z",
+      "status": "success"
+    }
+  ]
+}

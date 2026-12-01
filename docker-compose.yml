@@ -1,0 +1,26 @@
+# Works in two places:
+#   * on your PC:      docker compose up --build
+#   * on the EC2 host: docker compose pull && docker compose up -d --no-build   (Jenkins does this for you)
+# Values come from a file named ".env" next to this file (copy .env.example to .env).
+services:
+  web:
+    image: ${DOCKERHUB_USER:-local}/devops-intermediate:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_BUILD_NUMBER: ${VITE_BUILD_NUMBER:-local}
+        VITE_GIT_COMMIT: ${VITE_GIT_COMMIT:-unknown}
+        VITE_DEPLOYED_AT: ${VITE_DEPLOYED_AT:-unknown}
+    container_name: devops-intermediate
+    # BIND_ADDR=127.0.0.1 and HOST_PORT=8080 when a host Nginx handles HTTPS (see docs/AWS_DEPLOYMENT.md)
+    ports:
+      - "${BIND_ADDR:-0.0.0.0}:${HOST_PORT:-80}:80"
+    restart: unless-stopped   # starts again after a crash or an EC2 reboot
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    # No volumes: the app is stateless static files, so persistent storage is not required.

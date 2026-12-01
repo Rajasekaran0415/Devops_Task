@@ -1,0 +1,69 @@
+{
+  "updatedAt": "2026-11-28T09:20:00Z",
+  "steps": [
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "description": "Jenkins pulls the production branch from GitHub",
+      "status": "passed",
+      "durationSec": 4,
+      "owner": "jenkins"
+    },
+    {
+      "id": "install",
+      "name": "Install",
+      "description": "npm ci installs the locked dependencies",
+      "status": "passed",
+      "durationSec": 21,
+      "owner": "npm"
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "description": "Vite creates the static files in dist/",
+      "status": "passed",
+      "durationSec": 12,
+      "owner": "vite"
+    },
+    {
+      "id": "test",
+      "name": "Test",
+      "description": "Vitest runs; a failure stops the pipeline",
+      "status": "passed",
+      "durationSec": 8,
+      "owner": "vitest"
+    },
+    {
+      "id": "image",
+      "name": "Image",
+      "description": "Docker builds the Node to Nginx image",
+      "status": "passed",
+      "durationSec": 34,
+      "owner": "docker"
+    },
+    {
+      "id": "push",
+      "name": "Push",
+      "description": "The image goes to Docker Hub",
+      "status": "running",
+      "durationSec": 18,
+      "owner": "docker"
+    },
+    {
+      "id": "deploy",
+      "name": "Deploy",
+      "description": "Jenkins connects to EC2 over SSH and restarts the container",
+      "status": "queued",
+      "durationSec": null,
+      "owner": "jenkins"
+    },
+    {
+      "id": "verify",
+      "name": "Verify",
+      "description": "curl checks /health after the deployment",
+      "status": "queued",
+      "durationSec": null,
+      "owner": "curl"
+    }
+  ]
+}
