@@ -171,3 +171,23 @@ In the container these endpoints come from `public/api/*.json`, copied into the 
 | `.env` (not in Git) | docker-compose | `DOCKERHUB_USER`, `IMAGE_TAG`, `HOST_PORT`, `BIND_ADDR` |
 
 `VITE_` values are visible to every visitor. **Never put secrets in them.**
+
+
+## Deployment Status
+
+### Completed
+- React application deployed on AWS EC2 Ubuntu.
+- Docker image built and container deployed using Docker Compose.
+- Container health check configured.
+- Nginx reverse proxy configured.
+- HTTPS configured using a self-signed SSL certificate.
+- CloudWatch Agent configured for memory and disk monitoring.
+- Linux resource monitoring verified.
+- Docker restart policy configured as `unless-stopped`.
+
+### Deployment Verification
+- Application: `http://32.237.95.27`
+- Health check: `http://32.237.95.27/health`
+- HTTPS health check: `https://32.237.95.27/health`
+
+Note: HTTPS currently uses a self-signed certificate, so browsers may display a security warning.
